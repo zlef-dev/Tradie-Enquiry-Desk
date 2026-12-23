@@ -1,5 +1,11 @@
 # Tradie Enquiry Desk
 
+[![CI](https://github.com/zlef-dev/Tradie-Enquiry-Desk/actions/workflows/ci.yml/badge.svg)](https://github.com/zlef-dev/Tradie-Enquiry-Desk/actions/workflows/ci.yml)
+
+**[Try the live demo](https://tradie-enquiry-desk.zlef-dev.workers.dev)** · fictional data only, and each visitor gets a workspace of their own
+
+![The owner's dashboard, with enquiries and follow-ups](docs/screenshots/dashboard-desktop.png)
+
 Rivergum Plumbing — Portfolio Concept. A fictional Australian plumbing website and an isolated owner demo, built with React, TypeScript, Vite, a Cloudflare Worker, D1 and an optional Workers AI adapter.
 
 The workflow is **enquiry → saved record → job brief and draft → owner approval → simulated outbox → 48-hour follow-up**. No quotes, appointments, emails or SMS are actually sent or booked. Use fictional information only.
@@ -45,9 +51,9 @@ No automatic provider retries: each owner action allows one call, a 15-second ap
 
 Workers AI includes a [free daily allowance](https://developers.cloudflare.com/workers-ai/platform/pricing/); model usage, Worker requests and D1 operations also have platform limits. This project does not upgrade plans or attach billing. Keep the account on the Workers Free plan; when limits are reached, live inference can fail and manual drafting remains available. Real deployments need stronger abuse protection, monitoring, a privacy/retention policy and production authentication before collecting real customer data.
 
-## Deploy when authorised
+## Deploy
 
-Deployment was not performed as part of local development. Use a Cloudflare **Free** account and its `workers.dev` subdomain; no domain purchase is necessary.
+Use a Cloudflare **Free** account and its `workers.dev` subdomain; no domain purchase is necessary.
 
 ```sh
 npx wrangler login
@@ -63,4 +69,8 @@ npm run deploy
 
 To enable live AI, add `"ai": { "binding": "AI" }` at the top level of `wrangler.jsonc` and set `vars.AI_MODE` to `"live"` before building/deploying. Keep local development in template mode without the remote AI binding when working offline. Never put account tokens or private bindings in browser code. JSON mode can return either a structured object or a JSON string; both are validated.
 
-After deployment, verify the actual `workers.dev` URL, the full sample workflow, production Secure cookie and live AI status. A successful build alone is not proof of a successful deployment or live inference. Current evidence is recorded in `docs/VERIFICATION.md`.
+After deployment, verify the actual `workers.dev` URL, the full sample workflow, production Secure cookie and live AI status.
+
+## How it was built
+
+Built with the help of AI coding tools. The decisions behind it are in [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md), and every push is type-checked, tested and built by GitHub Actions.

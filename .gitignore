@@ -7,3 +7,11 @@ dist/
 playwright-report/
 test-results/
 .scratch/
+
+# Local AI tool files
+.agents/
+.claude/
+skills-lock.json
+AGENTS.md
+docs/agents/
+docs/PROJECT_BRIEF.md
